@@ -1,18 +1,29 @@
-import { Child_Gen1 } from "./components/Child_Gen1";
-import { DarkModeContext, LoginContext } from "./Contexts";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { NavBar } from "./NavBar";
+import { SignIn } from "./SignIn";
+import { SignUp } from "./SignUp";
+import { Products } from "./Products";
+import carImage from "./images/car1.jpg";
 export function App() {
-    return (
-        <LoginContext.Provider value={false}>
-            <DarkModeContext.Provider value={true}>
-                <section className="hf fxc bg50 p2">
-                    <div className="w51 fyc b1 p2">
-                        <h2>Use Context Demo</h2>
-                        <h3>Level-A(Top-Level)</h3>
-                        <h3>Context (global variable) for login status and Dark Mode have been created here and value also given at this top level</h3>
-                        <Child_Gen1 />
-                    </div>
-                </section>
-            </DarkModeContext.Provider>
-        </LoginContext.Provider>
+    return(
+        <>
+        <div className="hf bgi" style={{ backgroundImage: `url(${carImage})`, color: "#fff" }}>
+            <BrowserRouter>
+                <NavBar/>
+                <Routes>
+                    <Route path="/" element={<h3>Home Page</h3>}/>
+                    <Route path="/about" element={<h3>About</h3>}/>
+                    <Route path="/signin" element={<SignIn/>}/>
+                    <Route path="/signup" element={<SignUp/>}/>
+                    <Route path="/products" element={<Products/>}>
+                        <Route index element={<h3>Product1</h3>}/>
+                        <Route path="product2" element={<h3>Product2</h3>}/>
+                        <Route path="product3" element={<h3>Product3</h3>}/>
+                    </Route>
+                    <Route path="*" element={<h3>Page Not Found</h3>}/>
+                </Routes>
+            </BrowserRouter>
+        </div>
+        </>
     );
 }
