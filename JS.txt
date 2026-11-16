@@ -1,0 +1,69 @@
+JS
+Props
+UI
+web application
+forms
+router
+component
+onSubmit
+multipages
+react
+zustand
+UX
+map
+filter
+onClick
+state
+buttons
+links
+validation
+CSS
+function
+global state
+nested routes
+
+
+
+
+LOGICAL ORDER                                                               
+forms
+validation
+CSS
+UI
+UX
+JS
+function
+onClick
+map
+filter
+Web Application
+react
+component
+state
+multipages
+router
+links
+buttons
+onSubmit
+routes
+nested routes
+global state
+zustand
+
+
+
+
+
+
+Components and states
+	components are reusable block of codes that define the look of UI and how it will behave states decide how will the UI change if some changes are done in props uses hooks 
+
+
+
+routes
+	routes are use used to link pages in react and with the help of link route there are different types of Routes protected routes used in login pages and nested routes
+
+
+Global State
+	whenever we have to share same props through different components in project we always prefer to use context API's to share code through out the project
+
