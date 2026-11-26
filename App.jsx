@@ -1,29 +1,28 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { NavBar } from "./NavBar";
-import { SignIn } from "./SignIn";
-import { SignUp } from "./SignUp";
-import { Products } from "./Products";
-import carImage from "./images/car1.jpg";
-export function App() {
+import { Carousel } from "./Carousel";
+
+const img1 = "https://i.pinimg.com/736x/87/c0/89/87c089b27bfb29b3082800970a6c0e1c.jpg";
+const img2 = "https://i.pinimg.com/736x/ac/f6/86/acf686325f302682391206af0686ef53.jpg";
+const img3 = "https://i.pinimg.com/1200x/48/08/05/4808055ec1e20acfc2a6ab538c893600.jpg";
+const img4 = "https://i.pinimg.com/736x/f8/20/7d/f8207dca20eac519be755ae62410fe9b.jpg";
+
+const imageUrls = [img1,img2,img3,img4];
+
+const App = () => {
     return(
-        <>
-        <div className="hf bgi" style={{ backgroundImage: `url(${carImage})`, color: "#fff" }}>
-            <BrowserRouter>
-                <NavBar/>
-                <Routes>
-                    <Route path="/" element={<h3>Home Page</h3>}/>
-                    <Route path="/about" element={<h3>About</h3>}/>
-                    <Route path="/signin" element={<SignIn/>}/>
-                    <Route path="/signup" element={<SignUp/>}/>
-                    <Route path="/products" element={<Products/>}>
-                        <Route index element={<h3>Product1</h3>}/>
-                        <Route path="product2" element={<h3>Product2</h3>}/>
-                        <Route path="product3" element={<h3>Product3</h3>}/>
-                    </Route>
-                    <Route path="*" element={<h3>Page Not Found</h3>}/>
-                </Routes>
-            </BrowserRouter>
+        <div className="hf bg72 fyc">
+            <h3>Image Carousel with Swiper library</h3>
+            <div className="fyc bg71 p3 br2 mt2">
+              {
+                <div>
+                  <Carousel images={imageUrls}/>
+                </div>
+              }
+
+
+            </div>
         </div>
-        </>
     );
-}
+};
+
+export default App;
+
