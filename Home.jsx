@@ -5,7 +5,7 @@ export default function Home() {
     const navigate = useNavigate();
 
     function login() {
-        navigate("/login");
+        navigate("/signin");
     }
 
     return (
